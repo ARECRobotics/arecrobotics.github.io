@@ -1,8 +1,8 @@
 # AREC | Alliance for Robotics Education and Competition
 
-Static site for the AREC robotics competition and class program in Alberta and
-British Columbia. It is deployed to GitHub Pages by `.github/workflows/static.yml`.
-Push to `main` and it goes live.
+Static site for the AREC robotics competition, which runs free classes in
+Alberta and British Columbia. It is deployed to GitHub Pages by
+`.github/workflows/static.yml`. Push to `main` and it goes live.
 
 There is no build step, no framework, no JavaScript and no external fonts. Edit
 a file, push, done.
@@ -12,7 +12,7 @@ a file, push, done.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home. What AREC is, the competition at a glance, classes, how to start |
-| `league.html` | The competition. Who can enter, how a season works, AB/BC events, dates, cost |
+| `league.html` | The competition. Who can enter, how a season works, events, dates, cost |
 | `classes.html` | The free classes and workshops in Alberta and BC, and how to sign up |
 | `robot.html` | The WiFi rule, the size/weight/power limits, what parts you can use |
 | `register.html` | Registration steps, what to have ready, common questions |
