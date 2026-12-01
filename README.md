@@ -40,8 +40,8 @@ they are confirmed:
 - Season dates: `league.html` says registration is open now, the rulebook is
   out December 1, 2026, and events run January to April 2027. Update that table
   and the "Season" row on `index.html` together.
-- Fees: both `league.html` and `register.html` say fees are announced before
-  events. Keep them in step.
+- Fees: team registration is $40 USD and classes are free. Keep
+  `index.html`, `league.html` and `register.html` in step if this changes.
 
 ## Robot rules
 
@@ -68,8 +68,8 @@ Uno, Nano or Mega with a WiFi shield or module.
 | Finances | `hcb.hackclub.com/arec` |
 | Instagram | `@join.arec` |
 
-Creating a team on the dashboard is the registration. Any discount announced
-for the season is applied to the team automatically.
+Creating a team on the dashboard is the registration. Team registration is
+$40 USD. Classes are free.
 
 ## Assets
 
