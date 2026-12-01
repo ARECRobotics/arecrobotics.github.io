@@ -43,6 +43,24 @@ they are confirmed:
 - Fees: team registration is $40 USD and classes are free. Keep
   `index.html`, `league.html` and `register.html` in step if this changes.
 
+## Teams
+
+- All team members must be 13 or older. 14 or older is recommended.
+- Teams have one to six students.
+- School and club teams that name their school or club at registration can
+  compete without a mentor.
+- Independent teams need an adult mentor, 18 or older, registered on the team
+  dashboard (`tms.arecrobotics.com`).
+- Every team needs a parent or guardian as its adult contact.
+- An adult, 18 or older, must be with the team at events. It does not have to
+  be the team's mentor.
+- A parent or guardian pays the $40 USD team fee and signs any forms. Teams
+  where every member is 18 or older can pay and sign for themselves.
+
+This copy appears on `index.html` (the "Who" row), `league.html` ("Who can
+enter" and "Events") and `register.html` (steps, table and FAQ). Update those
+together.
+
 ## Robot rules
 
 The rule that shapes every robot: it is driven over WiFi from a laptop or
