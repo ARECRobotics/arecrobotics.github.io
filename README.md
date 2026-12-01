@@ -34,9 +34,9 @@ a file, push, done.
 The class city lists and the season dates are placeholders. Update them when
 they are confirmed:
 
-- Class cities: Edmonton, Calgary, Red Deer, Vancouver, Surrey, Victoria and
-  Kelowna. Edit the "Where the classes run" table on `classes.html`, and the
-  matching line on `index.html`.
+- Class cities: Edmonton, Calgary, Red Deer, Lethbridge, Vancouver, Surrey,
+  Victoria and Kelowna. Edit the "Where the classes run" table on
+  `classes.html`, and the matching line on `index.html`.
 - Season dates: `league.html` says registration is open now, the rulebook is
   out December 1, 2026, and events run January to April 2027. Update that table
   and the "Season" row on `index.html` together.
