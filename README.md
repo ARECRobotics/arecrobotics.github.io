@@ -4,8 +4,9 @@ Static site for the AREC robotics competition, which runs free classes in
 Alberta and British Columbia. It is deployed to GitHub Pages by
 `.github/workflows/static.yml`. Push to `main` and it goes live.
 
-There is no build step, no framework, no JavaScript and no external fonts. Edit
-a file, push, done.
+There is no build step, no framework and no external fonts. A small
+`assets/js/site.js` handles the staff-links waffle menu. Edit a file, push,
+done.
 
 ## Pages
 
@@ -18,16 +19,19 @@ a file, push, done.
 | `register.html` | Registration steps, what to have ready, common questions |
 | `volunteer.html` | Ways to help, how to start, what to expect |
 | `assets/css/styles.css` | The whole stylesheet |
+| `assets/js/site.js` | Small script for the staff-links waffle menu |
 | `assets/game-element.stl` | The game piece model, linked from the competition page |
 
 ## Editing
 
 - Every page carries its own copy of the header and footer. If you change the
-  nav, the brand or the footer links, change all six pages.
+  nav, the brand, the staff waffle links or the footer links, change all six
+  pages.
 - Keep the copy plain and specific. Short sentences, real numbers, no startup
   vocabulary. Say "robot", not "platform".
 - The layout is one column. Use `.shell` for the page width, `.box` or `.note`
-  for a callout, and plain tables for the details. Nothing needs JavaScript.
+  for a callout, and plain tables for the details. Keep JavaScript to the
+  small site script.
 
 ## Things to check before publishing
 
