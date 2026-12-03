@@ -215,8 +215,9 @@ ul.steps strong {
 
 .ad {
     margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid var(--ink);
+    background: var(--wash);
 }
 
 .ad__label,
@@ -226,7 +227,9 @@ ul.steps strong {
 }
 
 .ad__label {
+    color: var(--ink);
     font-size: 0.8rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
