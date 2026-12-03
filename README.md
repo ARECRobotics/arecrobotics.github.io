@@ -42,7 +42,7 @@ they are confirmed:
   Victoria and Kelowna. Edit the "Where the classes run" table on
   `classes.html`, and the matching line on `index.html`.
 - Season dates: `league.html` says registration is open now, the rulebook is
-  out December 1, 2026, and events run January to April 2027. Update that table
+  out January 1, 2027, and events run January to April 2027. Update that table
   and the "Season" row on `index.html` together.
 - Fees: team registration is $40 USD and classes are free. Keep
   `index.html`, `league.html` and `register.html` in step if this changes.
