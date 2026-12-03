@@ -106,14 +106,11 @@ img {
 }
 
 .waffle {
-    width: 36px;
-    height: 36px;
-    padding: 5px;
-    display: grid;
-    grid-template-columns: repeat(3, 6px);
-    grid-template-rows: repeat(3, 6px);
-    gap: 4px;
-    align-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
     background: #ffffff;
     border: 1px solid var(--ink);
@@ -124,10 +121,10 @@ img {
     background: var(--wash);
 }
 
-.waffle span {
-    width: 6px;
-    height: 6px;
-    background: var(--ink);
+.waffle svg {
+    display: block;
+    width: 30px;
+    height: 30px;
 }
 
 .waffle-menu {
