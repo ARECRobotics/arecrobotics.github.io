@@ -1,6 +1,8 @@
-/* AREC — Fluent 2 inspired, red anchored. */
+/* AREC - Fluent 2 inspired, red anchored. */
 
 :root {
+    color-scheme: light;
+
     /* Anchor */
     --accent: #c50f1f;
     --accent-hover: #b10e1c;
@@ -17,6 +19,13 @@
     --muted: #616161;
     --line: #e0e0e0;
     --line-strong: #d1d1d1;
+    --line-hover: #bdbdbd;
+
+    /* Notes */
+    --note-bg: #fde7e9;
+    --note-border: #f1b7bc;
+    --note-ink: #4a1d21;
+    --note-link: #960b18;
 
     /* Shape & elevation */
     --radius: 8px;
@@ -169,7 +178,7 @@ img {
 
 .waffle:hover {
     background: var(--surface-alt);
-    border-color: #bdbdbd;
+    border-color: var(--line-hover);
 }
 
 .waffle svg {
@@ -294,17 +303,17 @@ p {
 }
 
 .note {
-    background: var(--accent-subtle);
-    border: 1px solid #f1b7bc;
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
     border-radius: var(--radius);
     padding: 1rem 1.25rem;
     margin: 1.5rem 0;
     font-size: 0.95rem;
-    color: #4a1d21;
+    color: var(--note-ink);
 }
 
 .note a {
-    color: var(--accent-pressed);
+    color: var(--note-link);
     font-weight: 500;
 }
 
@@ -392,6 +401,99 @@ ul.steps strong {
     margin-bottom: 0.2rem;
 }
 
+/* FAQ */
+
+.faq {
+    margin: 1.5rem 0;
+}
+
+.faq details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+    margin-bottom: 0.6rem;
+}
+
+.faq details:last-child {
+    margin-bottom: 0;
+}
+
+.faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.faq details[open] summary::after {
+    content: "\2212";
+}
+
+.faq summary:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+    border-radius: var(--radius);
+}
+
+.faq details > p,
+.faq details > ul,
+.faq details > ol {
+    padding: 0 1.25rem;
+}
+
+.faq details > :last-child {
+    margin-bottom: 1rem;
+}
+
+/* Sponsors */
+
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.sponsor-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-2);
+}
+
+.sponsor-card h3 {
+    margin-top: 0;
+}
+
+.sponsor-card p {
+    margin-bottom: 0;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+}
+
+.sponsor-actions {
+    font-weight: 500;
+}
+
 /* Ad support */
 
 .ad {
@@ -454,6 +556,41 @@ ul.steps strong {
     color: var(--accent);
 }
 
+/* Dark mode */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --accent: #ff7b7b;
+        --accent-hover: #ff9a9a;
+        --accent-pressed: #ffb3b3;
+        --accent-subtle: #3b1f22;
+        --accent-subtle-hover: #4d262a;
+
+        --bg: #141414;
+        --surface: #1f1f1f;
+        --surface-alt: #292929;
+        --ink: #f5f5f5;
+        --ink-secondary: #d6d6d6;
+        --muted: #b3b3b3;
+        --line: #3d3d3d;
+        --line-strong: #525252;
+        --line-hover: #6b6b6b;
+
+        --note-bg: #3b1f22;
+        --note-border: #6b2b31;
+        --note-ink: #ffd9dc;
+        --note-link: #ffb3b8;
+
+        --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.4);
+        --shadow-4: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.4);
+        --shadow-8: 0 4px 8px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.4);
+
+        --focus: 0 0 0 2px #1f1f1f, 0 0 0 4px var(--accent);
+    }
+}
+
 /* Small screens */
 
 @media (max-width: 40rem) {
@@ -481,6 +618,10 @@ ul.steps strong {
     td {
         padding: 0.65rem 0.75rem;
     }
+
+    .sponsor-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 30rem) {
@@ -501,6 +642,140 @@ ul.steps strong {
     }
 
     .ad {
+        display: none;
+    }
+}
+
+/* Print */
+
+@page {
+    margin: 1.5cm;
+}
+
+@media print {
+    :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #f5f5f5;
+        --ink: #000000;
+        --ink-secondary: #222222;
+        --muted: #444444;
+        --line: #999999;
+        --line-strong: #777777;
+        --line-hover: #777777;
+        --accent: #000000;
+        --accent-hover: #000000;
+        --accent-pressed: #000000;
+        --accent-subtle: #f2f2f2;
+        --accent-subtle-hover: #e8e8e8;
+        --note-bg: #f2f2f2;
+        --note-border: #999999;
+        --note-ink: #000000;
+        --note-link: #000000;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    .shell {
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .site-header,
+    .waffle-wrap,
+    .ad {
+        display: none !important;
+    }
+
+    main {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    h1 {
+        font-size: 22pt;
+    }
+
+    h2 {
+        font-size: 14pt;
+        break-after: avoid;
+    }
+
+    h3 {
+        break-after: avoid;
+    }
+
+    a {
+        color: #000000;
+    }
+
+    main a[href^="http"]:not([href*="arecrobotics.com"])::after {
+        content: " (" attr(href) ")";
+        color: #444444;
+        font-size: 0.82em;
+        word-break: break-all;
+    }
+
+    .box,
+    .note,
+    ul.steps li,
+    .faq details,
+    .sponsor-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .note {
+        background: #f2f2f2;
+        border-color: #999999;
+        color: #000000;
+    }
+
+    .note a {
+        color: #000000;
+    }
+
+    .box {
+        border-color: #999999;
+        border-left-color: #000000;
+    }
+
+    table {
+        break-inside: auto;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .faq summary::after {
+        content: "";
+    }
+
+    .faq details > * {
+        display: block !important;
+    }
+
+    .site-footer {
+        background: none;
+        border-top: 1px solid #999999;
+        color: #000000;
+        margin-top: 1.5rem;
+        padding: 1rem 0 0;
+    }
+
+    .site-footer a {
+        color: #000000;
+    }
+
+    .site-footer p:last-child {
         display: none;
     }
 }

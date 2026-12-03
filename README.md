@@ -17,21 +17,69 @@ done.
 | `classes.html` | The free classes and workshops in Alberta and BC, and how to sign up |
 | `robot.html` | The WiFi rule, the size/weight/power limits, what parts you can use |
 | `register.html` | Registration steps, what to have ready, common questions |
+| `faq.html` | Common questions about cost, age, teams, mentors, robots, classes, events and sponsorship |
 | `volunteer.html` | Ways to help, how to start, what to expect |
+| `privacy.html` | What the site does with data, cookies, ads, accounts and hosting |
+| `404.html` | Page not found, with links to the main pages |
+| `sitemap.xml` | Page list for search engines |
+| `robots.txt` | Crawler rules and the sitemap location |
 | `assets/css/styles.css` | The whole stylesheet |
 | `assets/js/site.js` | Small script for the staff-links waffle menu |
+| `assets/social-card.png` | 1200 by 630 social preview image |
 | `assets/game-element.stl` | The game piece model, linked from the competition page |
+
+`nfc.html` is a standalone tool page. It is not part of the main navigation or
+the sitemap.
 
 ## Editing
 
 - Every page carries its own copy of the header and footer. If you change the
-  nav, the brand, the staff waffle links or the footer links, change all six
-  pages.
+  nav, the brand, the staff waffle links or the footer links, change all main
+  pages and `404.html`.
 - Keep the copy plain and specific. Short sentences, real numbers, no startup
   vocabulary. Say "robot", not "platform".
+- Do not use em dashes. Use a hyphen, a comma or a new sentence.
+- Do not promise a personal reply or that a person answers every message.
+  State what to do and where to go.
 - The layout is one column. Use `.shell` for the page width, `.box` or `.note`
   for a callout, and plain tables for the details. Keep JavaScript to the
   small site script.
+
+## SEO, social and search
+
+The main pages have a canonical URL, Open Graph tags, Twitter card tags and a
+1200 by 630 image at `assets/social-card.png`. The home page also carries
+Organization JSON-LD, and `faq.html` carries FAQPage JSON-LD. The favicons and
+`theme-color` tags cover light and dark browser chrome.
+
+`robots.txt` points to `sitemap.xml`. When a page is added, add it to the
+sitemap and add the same header and footer block. `404.html` is served by
+GitHub Pages automatically and is marked `noindex`. It uses root-relative
+paths such as `/assets/css/styles.css` because GitHub Pages serves it at the
+missing URL. Keep those paths absolute.
+
+## Dark mode and print
+
+The stylesheet uses CSS variables. `@media (prefers-color-scheme: dark)` swaps
+the neutrals and lifts the red for contrast. Print styles hide the header, the
+waffle and the ad, flatten shadows, print external link URLs, and force FAQ
+answers to show. Use the same variables for new components so both modes keep
+working.
+
+## Sponsors
+
+`league.html` has a sponsor section with Community, Event and Season cards.
+Change the card copy when the tiers are final, and add confirmed logos inside
+the cards. The sponsor CTA points to `join@arecrobotics.com` and the public HCB
+donation page.
+
+## Privacy and ads
+
+`privacy.html` explains that the site sets no cookies of its own, that the
+AdFoc.us frame may set cookies or collect request data, and that accounts live
+on the dashboard. Update that page if the ad provider, host or account flow
+changes. The ad frame is labeled, lazy-loaded, sandboxed, hidden on small
+screens, and links to the privacy page.
 
 ## Things to check before publishing
 
@@ -62,8 +110,8 @@ they are confirmed:
   where every member is 18 or older can pay and sign for themselves.
 
 This copy appears on `index.html` (the "Who" row), `league.html` ("Who can
-enter" and "Events") and `register.html` (steps, table and FAQ). Update those
-together.
+enter" and "Events"), `register.html` (steps, table and FAQ) and `faq.html`.
+Update those together.
 
 ## Robot rules
 
@@ -95,5 +143,6 @@ $40 USD. Classes are free.
 
 ## Assets
 
-`logo.png` is the brand mark in the header. The favicons are in `assets/`.
-`refdocs/` holds the old design files and is not used by the site.
+`logo.png` is the brand mark in the header. The favicons and the 1200 by 630
+social card are in `assets/`. `refdocs/` holds the old design files and is not
+used by the site.
