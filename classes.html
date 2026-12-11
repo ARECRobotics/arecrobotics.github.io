@@ -26,10 +26,12 @@
     <meta name="twitter:image" content="https://arecrobotics.com/assets/social-card.png">
 
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/consent.css">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <script src="assets/js/consent.js" defer></script>
 </head>
 <body id="top">
 
@@ -196,17 +198,19 @@
         <aside class="ad" aria-labelledby="ad-label">
             <p class="ad__label" id="ad-label">Advertisement</p>
             <p class="ad__note">
-                These ads help pay for our free classes.
-                <a href="privacy.html">How ads work</a>.
+                These ads help pay for our free classes. Ads load only after you
+                accept cookies. <a href="privacy.html#ads">How ads work</a>.
             </p>
             <iframe
-                src="https://adfoc.us/8785151"
+                data-cookie-src="https://adfoc.us/8785151"
                 title="Advertisement supporting AREC classes"
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                 referrerpolicy="no-referrer-when-downgrade">
-                <a href="https://adfoc.us/8785151" target="_blank" rel="noopener noreferrer">Advertisement</a>
             </iframe>
+            <p class="ad__fallback">
+                <a href="https://adfoc.us/8785151" target="_blank" rel="noopener noreferrer">Open advertisement</a>
+            </p>
         </aside>
 
     </main>

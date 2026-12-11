@@ -5,8 +5,9 @@ Alberta and British Columbia. It is deployed to GitHub Pages by
 `.github/workflows/static.yml`. Push to `main` and it goes live.
 
 There is no build step, no framework and no external fonts. A small
-`assets/js/site.js` handles the staff-links waffle menu. Edit a file, push,
-done.
+`assets/js/site.js` handles the staff-links waffle menu, and
+`assets/js/consent.js` handles the cookie notice, Microsoft Clarity and ad
+loading. Edit a file, push, done.
 
 ## Pages
 
@@ -19,12 +20,14 @@ done.
 | `register.html` | Registration steps, what to have ready, common questions |
 | `faq.html` | Common questions about cost, age, teams, mentors, robots, classes, events and sponsorship |
 | `volunteer.html` | Ways to help, how to start, what to expect |
-| `privacy.html` | What the site does with data, cookies, ads, accounts and hosting |
+| `privacy.html` | What the site does with data, analytics, cookies, ads, accounts and hosting |
 | `404.html` | Page not found, with links to the main pages |
 | `sitemap.xml` | Page list for search engines |
 | `robots.txt` | Crawler rules and the sitemap location |
 | `assets/css/styles.css` | The whole stylesheet |
+| `assets/css/consent.css` | Cookie notice styles, kept separate from the main stylesheet |
 | `assets/js/site.js` | Small script for the staff-links waffle menu |
+| `assets/js/consent.js` | Cookie notice, consent storage, Clarity loader and ad loader |
 | `assets/social-card.png` | 1200 by 630 social preview image |
 | `assets/game-element.stl` | The game piece model, linked from the competition page |
 
@@ -43,7 +46,9 @@ the sitemap.
   State what to do and where to go.
 - The layout is one column. Use `.shell` for the page width, `.box` or `.note`
   for a callout, and plain tables for the details. Keep JavaScript to the
-  small site script.
+  small site and consent scripts.
+- Every page includes `assets/css/consent.css` and `assets/js/consent.js`.
+  Add both to any new page. Use `/assets/...` paths in `404.html`.
 
 ## SEO, social and search
 
@@ -61,8 +66,9 @@ missing URL. Keep those paths absolute.
 ## Dark mode and print
 
 The stylesheet uses CSS variables. `@media (prefers-color-scheme: dark)` swaps
-the neutrals and lifts the red for contrast. Print styles hide the header, the
-waffle and the ad, flatten shadows, print external link URLs, and force FAQ
+the neutrals and lifts the red for contrast. The consent notice follows the
+same preference. Print styles hide the header, the waffle, the ad and the
+consent notice, flatten shadows, print external link URLs, and force FAQ
 answers to show. Use the same variables for new components so both modes keep
 working.
 
@@ -73,13 +79,33 @@ Change the card copy when the tiers are final, and add confirmed logos inside
 the cards. The sponsor CTA points to `join@arecrobotics.com` and the public HCB
 donation page.
 
-## Privacy and ads
+## Privacy, cookies and ads
 
-`privacy.html` explains that the site sets no cookies of its own, that the
-AdFoc.us frame may set cookies or collect request data, and that accounts live
-on the dashboard. Update that page if the ad provider, host or account flow
-changes. The ad frame is labeled, lazy-loaded, sandboxed, hidden on small
-screens, and links to the privacy page.
+`privacy.html` explains data handling, Microsoft Clarity, local storage, the
+AdFoc.us frame and accounts. The site does not set its own cookies. The consent
+notice is injected by `assets/js/consent.js` and styled by
+`assets/css/consent.css`. It appears on every page, including `nfc.html` and
+`404.html`.
+
+The notice stores the choice in `localStorage` under `arec-cookie-choice` with
+`accepted` or `declined`.
+
+- Accept: load Microsoft Clarity tag `zrailhvehg` and fill any ad frame from
+  its `data-cookie-src`.
+- Decline: load neither Clarity nor the ad frame. No analytics or ad request
+  starts on page load. The ad box also has a plain link that works without the
+  frame.
+- Change choice: `privacy.html#cookies` has a `data-cookie-settings` link. It
+  reopens the notice. Declining after accepting reloads the page so the
+  already-loaded tracking stops.
+
+Do not add a Clarity snippet, preconnect or preload to the HTML. Keep the
+loader in `consent.js` so it only runs after Accept.
+
+The ad frame is labeled, lazy-loaded, sandboxed, hidden on small screens and
+links to the privacy page. It uses `data-cookie-src` rather than `src` so the
+browser makes no request before consent, and an IntersectionObserver loads it
+only when the ad box nears the viewport.
 
 ## Things to check before publishing
 

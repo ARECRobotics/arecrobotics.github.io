@@ -1,0 +1,123 @@
+.arec-cookie-note {
+    --arec-cookie-bg: #ffffff;
+    --arec-cookie-ink: #242424;
+    --arec-cookie-muted: #616161;
+    --arec-cookie-line: #d1d1d1;
+    --arec-cookie-accent: #c50f1f;
+    --arec-cookie-accent-hover: #b10e1c;
+    --arec-cookie-button: #fafafa;
+
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: min(21rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid var(--arec-cookie-line);
+    border-radius: 8px;
+    background: var(--arec-cookie-bg);
+    color: var(--arec-cookie-ink);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.arec-cookie-note[hidden] {
+    display: none !important;
+}
+
+.arec-cookie-note p {
+    margin: 0 0 0.6rem;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.arec-cookie-note__title {
+    font-weight: 600;
+}
+
+.arec-cookie-note a {
+    color: var(--arec-cookie-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.arec-cookie-note a:hover {
+    color: var(--arec-cookie-accent-hover);
+}
+
+.arec-cookie-note__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.arec-cookie-note button {
+    width: auto;
+    font: inherit;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--arec-cookie-line);
+    border-radius: 4px;
+    background: var(--arec-cookie-button);
+    color: var(--arec-cookie-ink);
+    cursor: pointer;
+}
+
+.arec-cookie-note button:hover {
+    border-color: var(--arec-cookie-muted);
+}
+
+.arec-cookie-note button[data-cookie-choice="accepted"] {
+    background: var(--arec-cookie-accent);
+    border-color: var(--arec-cookie-accent);
+    color: #ffffff;
+}
+
+.arec-cookie-note button[data-cookie-choice="accepted"]:hover {
+    background: var(--arec-cookie-accent-hover);
+    border-color: var(--arec-cookie-accent-hover);
+}
+
+.arec-cookie-note button:focus-visible {
+    outline: 2px solid var(--arec-cookie-accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .arec-cookie-note {
+        --arec-cookie-bg: #1f1f1f;
+        --arec-cookie-ink: #f5f5f5;
+        --arec-cookie-muted: #b3b3b3;
+        --arec-cookie-line: #525252;
+        --arec-cookie-accent: #ff7b7b;
+        --arec-cookie-accent-hover: #ff9a9a;
+        --arec-cookie-button: #292929;
+
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .arec-cookie-note button[data-cookie-choice="accepted"] {
+        color: #1f1f1f;
+    }
+}
+
+@media (max-width: 30rem) {
+    .arec-cookie-note {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        border-right: 0;
+        border-bottom: 0;
+        border-left: 0;
+        border-radius: 8px 8px 0 0;
+    }
+}
+
+@media print {
+    .arec-cookie-note {
+        display: none !important;
+    }
+}

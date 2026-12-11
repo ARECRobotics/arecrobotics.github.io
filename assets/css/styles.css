@@ -533,6 +533,15 @@ ul.steps strong {
     background: var(--surface-alt);
 }
 
+.ad iframe[data-cookie-src] {
+    display: none;
+}
+
+.ad__fallback {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+}
+
 /* Footer */
 
 .site-footer {
